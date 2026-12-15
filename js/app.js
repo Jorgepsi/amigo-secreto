@@ -5,7 +5,12 @@ function adicionar() {
     if (amigo.value == '') {
         alert('Digite o nome do amigo secreto!');
         return;
-    } 
+    }
+    
+    if (amigos.includes(amigo.value)) {
+        alert('Amigo secreto já adicionado!');
+        return;
+    }
 
     let lista = document.getElementById('lista-amigos');
     amigos.push(amigo.value);
@@ -18,6 +23,11 @@ function adicionar() {
 }
 
 function sortear() {
+    if (amigos.length < 4) {
+        alert('Adicione pelo menos 4 amigos para realizar o sorteio!');
+        return;
+    }
+
     embaralha(amigos);
     let sorteio = document.getElementById('lista-sorteio');
 
